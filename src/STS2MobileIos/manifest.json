@@ -1,4 +1,20 @@
 {
+  "redirectCalls": [
+    {
+      "namespacePrefix": "MegaCrit.Sts2.Core.Nodes.CommonUi.NCursorManager",
+      "targetType": "Godot.Input",
+      "targetMethod": "SetCustomMouseCursor",
+      "hookType": "STS2MobileIos.Patches.CursorPatches",
+      "hookMethod": "SetCustomMouseCursor"
+    },
+    {
+      "namespacePrefix": "MegaCrit.Sts2.Core.Nodes.CommonUi.NCursorManager",
+      "targetType": "Godot.Input",
+      "targetMethod": "set_MouseMode",
+      "hookType": "STS2MobileIos.Patches.CursorPatches",
+      "hookMethod": "SetMouseMode"
+    }
+  ],
   "patches": [
     {
       "targetType": "MegaCrit.Sts2.Core.Nodes.NGame",

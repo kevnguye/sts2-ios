@@ -105,8 +105,8 @@ public static class ExtrasSettingsPatch
         bool isFeature = TryFeature(row, out var feature);
         string title = isFeature ? Title(feature) : "Extras";
         string description = isFeature ? Description(feature) : "Optional port features. All are off by default.";
-        object tip = new HoverTip(new LocString("settings_ui", "SHOW_RUN_TIMER_HEADER"), description)
-            { Id = "mobile_extras." + row.GetMeta(FeatureMeta).AsString() };
+        // Each row displays a single tip. The constructor's ID is sufficient for deduplication.
+        object tip = new HoverTip(new LocString("settings_ui", "SHOW_RUN_TIMER_HEADER"), description);
         PatchHelper.Field(typeof(HoverTip), "<Title>k__BackingField").SetValue(tip, title);
         PatchHelper.Field(row.GetType(), "_hoverTip").SetValue(row, tip);
     }
